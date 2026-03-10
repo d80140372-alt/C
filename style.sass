@@ -1,0 +1,341 @@
+$skinAPI: 'https://minotar.net/skin/D_Luc'
+
+#character, #character .wrap, #character .shape, #character .face
+  position: absolute
+  transform-style: preserve-3d
+
+#character
+  width: 16em
+  height: 32em
+  font-size: .9em
+  top: 50%
+  left: 50%
+  transform: translate(-50%, -50%)
+  filter: drop-shadow(0 10px 10px rgba(#000, .4))
+  
+  &:hover .wrap
+    transform: rotateX(15deg) rotateY(195deg)
+  
+  .wrap
+    width: 100%
+    height: 100%
+    transform: rotateX(-15deg) rotateY(15deg)
+    transition: .25s ease-out
+    pointer-events: none
+
+  .shape
+    top: 50%
+    left: 50%
+    width: 0
+    height: 0
+    transform-origin: center
+
+    .ft
+      width: 100%
+      height: 100%
+      background-color: #FAFAFA
+    .bk
+      width: 100%
+      height: 100%
+      background-color: #EEE
+      left: 100%
+    .rt
+      background-color: #EEE
+      transform: rotateY(-90deg) translateX(-50%)
+      filter: brightness(.95)
+    .lt
+      left: 100%
+      background-color: #E0E0E0
+      transform: rotateY(90deg) translateX(-50%)
+      filter: brightness(.95)
+    .tp
+      background-color: #FFF
+      transform: rotateX(90deg) translateY(-50%)
+    .bm
+      top: 100%
+      background-color: #BDBDBD
+      transform: rotateZ(180deg) rotateX(90deg) translateY(-50%) translateX(-100%)
+      filter: brightness(.9)
+
+  .face
+    overflow: hidden
+    background: no-repeat
+    background-size: 64em auto
+    background-image: url($skinAPI)
+    image-rendering: pixelated
+    transform-origin: 0 0
+      
+  @keyframes head
+    from
+      transform: rotateX(15deg) rotateY(30deg)
+    to
+      transform: rotateX(5deg) rotateY(20deg)
+
+  .head
+    width: 8em
+    height: 8em
+    margin: -16em 0 0 -4em
+    animation: head 8s ease-in-out infinite alternate
+    transform-origin: 50% 100%
+
+    .ft
+      transform: translateZ(4em)
+      background-position: -8em -8em
+    .bk
+      transform: translateZ(-4em) rotateY(180deg)
+      background-position: -24em -8em
+    .rt, .lt, .tp, .bm
+      width: 8em
+      height: 8em
+    .tp
+      background-position: -8em 0
+    .bm
+      background-position: -16em 0
+    .rt
+      background-position: 0 -8em
+    .lt
+      background-position: -16em -8em
+
+  .torso
+    width: 8em
+    height: 12em
+    margin: -18em 0 0 -4em
+    transform: translate(0em, 10em)
+
+    .ft
+      transform: translateZ(2em)
+      background-position: -20em -20em
+    .bk
+      transform: translateZ(-2em) rotateY(180deg)
+      background-position: -32em -20em
+    .rt, .lt
+      width: 4em
+      height: 12em
+    .rt
+      background-position: -16em -20em
+    .lt
+      background-position: -28em -20em
+    .tp, .bm
+      width: 8em
+      height: 4em
+    .tp
+      background-position: -20em -16em
+    .bm
+      background-position: -28em -16em
+
+  .legLeft
+    width: 4em
+    height: 12em
+    margin: -18em 0 0 -2em
+    transform: translate(-2em, 22em)
+
+    .ft
+      transform: translateZ(2em)
+      background-position: -4em -20em
+    .bk
+      transform: translateZ(-2em) rotateY(180deg)
+      background-position: -12em -20em
+    .rt, .lt
+      width: 4em
+      height: 12em
+    .rt
+      background-position: 0 -20em
+    .lt
+      background-position: -8em -20em
+    .tp, .bm
+      width: 4em
+      height: 4em
+    .tp
+      background-position: -4em -16em
+    .bm
+      background-position: -8em -16em
+
+  .legRight
+    width: 4em
+    height: 12em
+    margin: -18em 0 0 -2em
+    transform: translate3D(2em, 22em, 0)
+
+    .ft
+      transform: translateZ(2em)
+      background-position: -20em -52em
+    .bk
+      transform: translateZ(-2em) rotateY(180deg)
+      background-position: -28em -52em
+    .rt, .lt
+      width: 4em
+      height: 12em
+    .rt
+      background-position: -16em -52em
+    .lt
+      background-position: -24em -52em
+    .tp, .bm
+      width: 4em
+      height: 4em
+    .tp
+      background-position: -36em -48em
+    .bm
+      background-position: -24em -48em
+      
+  @keyframes armRight
+    from
+      transform: translate3D(6em, 10em, 0em) rotateX(-5deg)
+    to
+      transform: translate3D(6em, 10em, 1em) rotateX( 5deg)
+
+  .armRight
+    width: 4em
+    height: 12em
+    margin: -18em 0 0 -2em
+    animation: armRight 2s ease-in-out infinite alternate
+    transform-origin: auto 4em
+
+    .ft
+      transform: translateZ(2em)
+      background-position: -36em -52em
+    .bk
+      transform: translateZ(-2em) rotateY(180deg)
+      background-position: -44em -52em
+    .rt, .lt
+      width: 4em
+      height: 12em
+    .rt
+      background-position: -32em -52em
+    .lt
+      background-position: -40em -52em
+    .tp, .bm
+      width: 4em
+      height: 4em
+    .tp
+      background-position: -36em -48em
+    .bm
+      background-position: -40em -48em
+      
+  @keyframes armLeft
+    from
+      transform: translate3D(-6em, 10em, 0em) rotateX( 5deg)
+    to
+      transform: translate3D(-6em, 10em, -1em) rotateX(-5deg)
+
+  .armLeft
+    width: 4em
+    height: 12em
+    margin: -18em 0 0 -2em
+    animation: armLeft 2s ease-in-out infinite alternate
+    transform-origin: auto 4em
+
+    .ft
+      transform: translateZ(2em)
+      background-position: -44em -20em
+    .bk
+      transform: translateZ(-2em) rotateY(180deg)
+      background-position: -52em -20em
+    .rt, .lt
+      width: 4em
+      height: 12em
+    .rt
+      background-position: -40em -20em
+    .lt
+      background-position: -48em -20em
+    .tp, .bm
+      width: 4em
+      height: 4em
+    .tp
+      background-position: -44em -16em
+    .bm
+      background-position: -48em -16em
+      
+  .shape.layer2
+    
+    .face
+      background-color: transparent
+    
+    &.head
+      transform: scale3D(1.05, 1.05, 1.05) rotateX(15deg) rotateY(30deg)
+      .ft
+        background-position: -40em -8em
+      .bk
+        background-position: -56em -8em
+      .rt
+        background-position: -32em -8em
+      .lt
+        background-position: -48em -8em
+      .tp
+        background-position: -40em -0em
+      .bm
+        background-position: -48em -0em
+      
+    &.torso
+      transform: translate(0em, 10em) scale3D(1.05, 1.05, 1.05)
+      .ft
+        background-position: -20em -36em
+      .bk
+        background-position: -32em -36em
+      .rt
+        background-position: -16em -36em
+      .lt
+        background-position: -28em -36em
+      .tp
+        background-position: -20em -32em
+      .bm
+        background-position: -28em -32em
+      
+    &.legLeft
+      transform:  translate(-2em, 22em) scale3D(1.05, 1.05, 1.05)
+      .ft
+        background-position: -4em -36em
+      .bk
+        background-position: -12em -36em
+      .rt
+        background-position: -0em -36em
+      .lt
+        background-position: -8em -36em
+      .tp
+        background-position: -4em -32em
+      .bm
+        background-position: -8em -32em
+      
+    &.legRight
+      transform:  translate(2em, 22em) scale3D(1.05, 1.05, 1.05)
+      .ft
+        background-position: -4em -52em
+      .bk
+        background-position: -12em -52em
+      .rt
+        background-position: -0em -52em
+      .lt
+        background-position: -8em -52em
+      .tp
+        background-position: -4em -48em
+      .bm
+        background-position: -8em -48em
+      
+    &.armRight
+      transform: translate3D(6em, 10em, -2em) scale3D(1.05, 1.05, 1.05) rotateX(-30deg)
+      .ft
+        background-position: -44em -36em
+      .bk
+        background-position: -52em -36em
+      .rt
+        background-position: -40em -36em
+      .lt
+        background-position: -48em -36em
+      .tp
+        background-position: -44em -32em
+      .bm
+        background-position: -48em -32em
+      
+    &.armLeft
+      transform: translate3D(-6em, 10em, 2em) scale3D(1.05, 1.05, 1.05) rotateX(30deg)
+      .ft
+        background-position: -52em -52em
+      .bk
+        background-position: -60em -52em
+      .rt
+        background-position: -48em -52em
+      .lt
+        background-position: -56em -52em
+      .tp
+        background-position: -52em -48em
+      .bm
+        background-position: -56em -48em

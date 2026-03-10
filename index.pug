@@ -1,0 +1,19 @@
+#character
+  .wrap
+  
+  
+    mixin faces
+      for face in ['ft','bk','rt','lt','bm','tp']
+        .face(class = face)
+
+
+    for member in ['head','torso','legLeft','legRight','armLeft','armRight']
+
+      .shape(class = member)
+        +faces
+
+
+    for member in ['head','torso','legLeft','legRight','armLeft','armRight']
+
+      .shape.layer2(class = member)
+        +faces
